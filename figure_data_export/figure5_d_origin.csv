@@ -1,0 +1,5 @@
+Model,Median_API_Calls,N_Runs_In_Pool,Pool_Definition
+Claude,21,100,E2E+ckpt
+GPT,15,100,E2E+ckpt
+GLM,8,100,E2E+ckpt
+DeepSeek,28,76,E2E only (official)

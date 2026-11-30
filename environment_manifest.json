@@ -1,0 +1,43 @@
+{
+  "manifest_id": "environment_manifest_v1",
+  "created": "2026-11-20",
+  "host": "WSL Ubuntu-22.04 (Windows 11 host), non-production research machine",
+  "python_project": "3.10.12 (dme-eswa/.venv)",
+  "python_task_env": "3.10.12 (task_sets/envs/arrow_env)",
+  "sandbox": {
+    "type": "Docker container isolation (since 2026-11-20 evening) + directory confinement",
+    "task_image": "dme/python-task:3.10-pinned (sha256:3abd49957399da09d89a963163a88b2709b2fb6be964a3af35c8691e15def6a9)",
+    "image_provenance": "Ubuntu 22.04 official cloud rootfs jammy-server-cloudimg-amd64-root.tar.xz (SHA256 c3988c1b742d989cda2d622274bec61cbfad78088084ca6fdb5bf995bb6caf1e, cloud-images.ubuntu.com) imported via docker import; Docker Hub UNREACHABLE from this network (GFW IP block + DNS poisoning) -- path recorded honestly, NOT a Docker Hub direct connection",
+    "container_hardening": "--network none, --user 1000:1000 (non-root), --memory 2g, --cpus 1.0, --pids-limit 128, ulimits nproc=512/fsize=512MB/nofile=256, tmpfs /tmp, ONLY the run workspace mounted; no home dir, no .env, no SSH keys, no docker socket",
+    "runner_boundary": "API keys and model calls stay in the host-side Runner (outside the container); the agent reaches files only through confined tools",
+    "verified_by": "tests/test_container_isolation.py (8 tests, run as root with docker): non-root uid, no network, host home/.env invisible, docker socket absent, writes denied outside workspace//tmp, rlimits enforced, real Arrow suite passes inside container, tool-layer docker E2E",
+    "fallback": "DME_TEST_RUNTIME=host restores the original venv execution (used by non-root CI runs)"
+  },
+  "wsl_network_fix_2026_11_20": {
+    "root_cause": "GFW blocks Docker Hub (TCP timeout both Windows+WSL direct) AND poisons DNS (registry-1.docker.io -> Facebook IPv6 face:b00c via WSL NAT DNS); local Clash Verge proxy exists on 127.0.0.1:7897 but loopback-only and its upstream node was dead at fix time",
+    "changes": [
+      "C:\\Users\\researcher\\.wslconfig: +networkingMode=mirrored, +dnsTunneling=true (backup: .wslconfig.bak-20261120)",
+      "/etc/docker/daemon.json: daemon proxies -> http://127.0.0.1:7897 (created; was absent; for future node-up pulls)",
+      "image path: official Ubuntu rootfs import (works without any proxy)"
+    ],
+    "pending_user_action": "revive/replace the Clash node if Docker Hub direct pulls are ever needed; offline import path already covers task needs"
+  },
+  "model_layer": {
+    "entry": "agent/model_adapters.ModelClient",
+    "protocols": ["anthropic", "openai-compatible"],
+    "providers": {"gpt": "zhongkey relay", "claude": "zhongkey relay", "glm": "zhongkey relay", "deepseek": "zhongkey relay"},
+    "guardrails": ["EXP_TIMEOUT_S", "EXP_MAX_RETRIES", "EXP_MAX_CONCURRENT", "EXP_MAX_CALLS", "EXP_MAX_TOTAL_TOKENS", "EXP_BUDGET_USD"],
+    "connection_check": "scripts/connection_check.py --model all : 4/4 PASS on 2026-11-20 (glm uses glm-5.3-flash)"
+  },
+  "task_env_pins": {
+    "python-dateutil": "2.9.0.post0",
+    "pytest": "7.4.4",
+    "pytest-mock": "3.14.0",
+    "simplejson": "3.19.2",
+    "pytz": "2024.2"
+  },
+  "repo_freeze": {
+    "arrow-0.15.6-pristine": "sha256:eb5d339f00072cc297d7de252a2e75f272085d1231a3723f1026d1fa91367118",
+    "baseline_suite": "413 passed, 1 skipped"
+  }
+}

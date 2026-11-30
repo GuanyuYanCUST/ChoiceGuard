@@ -1,0 +1,9 @@
+Model,Arm,Same_Route,Divergent,Asymmetric,Both_No_Route,Total_Pairs
+Claude,e2e,8,0,4,7,19
+GPT,e2e,2,0,1,16,19
+GLM,e2e,1,0,0,18,19
+DeepSeek,e2e,1,0,0,18,19
+Claude,ckpt,3,0,1,2,6
+GPT,ckpt,4,0,0,2,6
+GLM,ckpt,1,0,0,5,6
+DeepSeek,ckpt,1,0,0,5,6

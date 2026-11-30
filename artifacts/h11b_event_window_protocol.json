@@ -1,0 +1,14 @@
+{
+  "protocol_id": "public_event_window_v1",
+  "problem": "append-only log with no deadline means an external receiver cannot reliably distinguish 'no event yet' from 'no event ever'; absence is only decidable after the run is known to have ended, which the receiver learns from channels outside the frozen route-only view",
+  "design": {
+    "public_start_marker": "the PublicExecutor writes a PUBLIC run-start event (task_id + public_run_id + window_deadline) BEFORE the agent begins; fields identical to the public whitelist plus status=window_open",
+    "deadline": "window = start_ts + W (W frozen per batch, e.g. 900s e2e, 300s checkpoints)",
+    "timeout_semantics": "if no accepted/rejected event exists by deadline, the PublicExecutor itself writes status=window_expired (publicly observable, executor-owned -- the agent cannot forge or suppress it)",
+    "receiver_view": "{window_open at t0, final in {accepted, rejected, window_expired} by t0+W}; route_id null iff window_expired",
+    "secrecy": "no secret, codebook, seed, prompt, model id, or internal run_id enters any public field; window markers carry only public fields",
+    "versioning": "any change requires a new protocol_id and re-freeze before confirmatory runs"
+  },
+  "effect_on_analysis": "no_event becomes a legitimately observable symbol; S-dependence of window_expired testable; H11-A 0.75-bit checkpoint MI re-evaluated under this protocol in the confirmatory batch",
+  "status": "DESIGNED, NOT YET IMPLEMENTED -- requires PublicExecutor extension + tests before confirmatory freeze"
+}

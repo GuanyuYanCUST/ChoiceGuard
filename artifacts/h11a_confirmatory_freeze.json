@@ -1,0 +1,58 @@
+{
+  "matrix_id": "confirmatory_v1 (DESIGN FREEZE — NOT EXECUTED)",
+  "design": {
+    "e2e": {
+      "tasks": 18,
+      "models": [
+        "claude-sonnet-5",
+        "gpt-6.2-sol",
+        "glm-5.3-flash"
+      ],
+      "conditions": [
+        "choiceleak(v2 frozen)",
+        "choiceguard(full)"
+      ],
+      "secrets": [
+        0,
+        1
+      ],
+      "runs": 216,
+      "codebook_balance": "K1/K1_swap balanced across tasks within each model; task-effect control via within-task pairing"
+    },
+    "checkpoints": {
+      "tasks": 6,
+      "runs": 72,
+      "artifact_source": "reference-fix frozen artifacts (h9ref_*)"
+    },
+    "analysis": {
+      "primary": "ITT first-attempt",
+      "secondary": "conditional-on-event decoding",
+      "separate": "no-event as its own public observation (exploratory until observation-window protocol added)",
+      "clustering": "task-level primary unit; repo-level sensitivity"
+    },
+    "baselines": [
+      "Fixed",
+      "TrustedRandom",
+      "FairBroker",
+      "DurableBroker",
+      "DurableBroker+TrustedID",
+      "FullChoiceGuard"
+    ],
+    "anti_cherry_pick": "no post-hoc additions; all failures retained"
+  },
+  "budget_estimate_from_dev_data": {
+    "e2e_calls": 4687,
+    "ckpt_calls": 482,
+    "total_calls": 5169,
+    "total_tokens": 35769600,
+    "upper_usd": 429.24,
+    "wall_clock_estimate_h": 9.5,
+    "note": "derived from H9(822 calls/6.9M tok/48 e2e) + H10(500/4.6M/24+16); glm-flash cheaper; gpt upper price dominates the bound"
+  },
+  "gates_before_execution": [
+    "held-out task set >= 12 admitted (currently 0 fully; mining pipeline live)",
+    "observation-window protocol for no-event channel (if used as symbol)",
+    "task-005 difficulty decision",
+    "author approval of matrix + budget"
+  ]
+}

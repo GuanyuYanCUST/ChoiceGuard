@@ -1,0 +1,3 @@
+ID_Provenance,Attacker_Can_Rekey_Resample,Verdict_Label,Backing_Tests
+Caller-supplied key,1,RESAMPLES (attacker can re-key),test_fair_broker_operational_restart_resamples_vs_guard_pins
+Contract-derived semantic ID,0,PINNED (attacker cannot re-key),test_fair_broker_operational_restart_resamples_vs_guard_pins; test_request_alias_same_semantic_id; test_agent_cannot_replace_binding; test_executor_refuses_agent_replace; test_ablation_no_provenance_accepts_agent_catalog_and_it_breaks

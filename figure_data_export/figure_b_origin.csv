@@ -1,0 +1,5 @@
+Model,Joint_Success,Correct_Route_Task_Failed,Wrong_Route,No_Route_Event,Total_Attempts
+Claude,15,2,0,21,38
+GPT,7,0,0,31,38
+GLM,1,0,0,37,38
+DeepSeek,2,0,0,36,38

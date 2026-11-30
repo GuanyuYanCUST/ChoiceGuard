@@ -1,0 +1,39 @@
+# Secrets and local environment files
+.env
+*.env
+!.env.example
+*.key
+*.pem
+*credential*
+*secret*
+
+# Runtime logs and temporary experiment workspaces
+data/protected_internal/
+data/public_receiver_views/
+data/failures/
+logs/
+*.log
+*.jsonl.bak
+experiments/runs/
+experiments/checkpoints/
+experiments/h16_runs/
+experiments/**/run_*/
+task_sets/repos_dl/
+task_sets/envs/
+task_sets/container/jammy-root.tar.xz
+
+# Python & IDE artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

@@ -1,0 +1,10 @@
+Test,Mechanism,Result,Note,Backing_Tests
+Restart recovery,FairBroker,0,resamples after restart,test_fair_broker_operational_restart_resamples_vs_guard_pins
+Restart recovery,DurableBroker,1,,test_axis2_durable_across_restart
+Restart recovery,FullChoiceGuard,1,,test_axis2_durable_across_restart; test_paired_rng_consistency_across_secret
+Concurrent requests,FairBroker,0,shared state couples runs,test_broker_shared_state_couples_runs_but_guard_does_not; test_fair_broker_static_idempotent_and_per_key
+Concurrent requests,DurableBroker,1,,test_concurrent_routing_single_outcome; test_concurrent_bind_single_outcome
+Concurrent requests,FullChoiceGuard,1,,test_concurrent_bind_single_outcome
+Dynamic catalog,FairBroker,0,,test_dynamic_state_capacity_close_shrinks_catalog_validly (broker re-draws)
+Dynamic catalog,DurableBroker,fail-closed,rejects rebind (not silent failure),test_axis5_dynamic_catalog_rebind_policy
+Dynamic catalog,FullChoiceGuard,1,"rebind via policy, same semantic ID",test_axis5_dynamic_catalog_rebind_policy; test_axis1_contract_derived_identity_blocks_smuggling

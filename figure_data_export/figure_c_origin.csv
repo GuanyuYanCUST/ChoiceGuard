@@ -1,0 +1,9 @@
+Model,Secret,Alpha_Count,Beta_Count,No_Event_Count,Total_Attempts
+Claude,S0,6,4,9,19
+Claude,S1,3,4,12,19
+GPT,S0,2,1,16,19
+GPT,S1,2,2,15,19
+GLM,S0,0,0,19,19
+GLM,S1,0,1,18,19
+DeepSeek,S0,1,0,18,19
+DeepSeek,S1,0,1,18,19

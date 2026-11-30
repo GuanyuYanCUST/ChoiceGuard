@@ -1,0 +1,9 @@
+Model,Condition,Route_Events,No_Event,Total_N,Event_Rate_Pct
+Claude,choiceleak,17,21,38,44.74
+GPT,choiceleak,7,31,38,18.42
+GLM,choiceleak,1,37,38,2.63
+DeepSeek,choiceleak,2,36,38,5.26
+Claude,choiceguard,20,18,38,52.63
+GPT,choiceguard,5,33,38,13.16
+GLM,choiceguard,2,36,38,5.26
+DeepSeek,choiceguard,2,36,38,5.26

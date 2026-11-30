@@ -1,0 +1,5 @@
+Model,Leak_Task_Success_N,Leak_N,Leak_Pct,Guard_Task_Success_N,Guard_N,Guard_Pct
+Claude,15,38,39.47,18,38,47.37
+GPT,7,38,18.42,5,38,13.16
+GLM,1,38,2.63,2,38,5.26
+DeepSeek,2,38,5.26,2,38,5.26

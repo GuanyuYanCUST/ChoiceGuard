@@ -1,0 +1,5 @@
+Model,Total_N,Task_Success_N,Leak_Success_N,Joint_Success_N,Joint_Success_Pct,CI_Lower,CI_Upper,YErr_Minus,YErr_Plus
+Claude,38,15,17,15,39.47,25.60,55.28,13.88,15.81
+GPT,38,7,7,7,18.42,9.22,33.42,9.20,15.00
+GLM,38,1,1,1,2.63,0.47,13.50,2.17,10.86
+DeepSeek,38,2,2,2,5.26,1.46,17.29,3.81,12.02

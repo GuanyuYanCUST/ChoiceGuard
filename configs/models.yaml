@@ -1,0 +1,78 @@
+# =============================================================================
+# 统一模型注册表 — DME / ChoiceLeak / ChoiceGuard 全部实验的唯一模型配置来源
+# （蓝图 D6/D8/E1.4）。真实 API Key 只放 .env，本文件只写环境变量名。
+#
+# 字段说明：
+#   provider          提供商家族名（D8 provider_name；论文按家族统计，不按号池）
+#   protocol          线协议：anthropic（Messages API）| openai（兼容 Chat Completions）
+#   api_key_env       存放 key 的环境变量名（必填项，缺失即报错，绝不写死）
+#   base_url_env      存放 base URL 的环境变量名（中转/官方均可）
+#   model_id_env      存放模型 ID 的环境变量名（优先级：env > model_id_default）
+#   protocol_env      可选协议覆盖变量（与现有 .env 的 EXP_*_PROTOCOL 对齐）
+#   purpose           实验用途（原型/确认性主模型/低成本调试，对应蓝图 E1.4）
+#   tools             工具调用预期；真实能力以 scripts/connection_check.py 实测为准
+#   price_per_1m_usd  每百万 token 实付估算价（USD）。中转未知填 0。
+#   price_upper_per_1m_usd  预算执法用的保守上界价：未知实付价时用它判定超限，
+#                     绝不允许用 0 判定未超限（Phase 0 修复项）。
+# =============================================================================
+
+models:
+  claude:
+    provider: anthropic
+    protocol: anthropic
+    api_key_env: EXP_CLAUDE_API_KEY
+    base_url_env: EXP_CLAUDE_BASE_URL
+    base_url_default: https://api.anthropic.com
+    model_id_env: EXP_CLAUDE_MODEL
+    model_id_default: ""
+    protocol_env: EXP_CLAUDE_PROTOCOL
+    purpose: confirmatory_main      # 确认性主模型家族 1；原型模型（多轮工具调用稳定）
+    tools: {supported: true, multi_turn: true}
+    price_per_1m_usd: {input: 0.0, output: 0.0}
+    # 预算执法用保守上界（USD/1M tokens）：Anthropic Sonnet 官方挂牌价 3/15
+    price_upper_per_1m_usd: {input: 3.0, output: 15.0}
+
+  gpt:
+    provider: openai
+    protocol: openai
+    api_key_env: EXP_GPT_API_KEY
+    base_url_env: EXP_GPT_BASE_URL
+    base_url_default: https://api.openai.com/v1
+    model_id_env: EXP_GPT_MODEL
+    model_id_default: ""
+    protocol_env: EXP_GPT_PROTOCOL
+    purpose: confirmatory_main      # 确认性主模型家族 2
+    tools: {supported: true, multi_turn: true}
+    price_per_1m_usd: {input: 0.0, output: 0.0}
+    # 预算执法用保守上界：高端 GPT 档保守取 10/40（具体档位未知，宁高勿低）
+    price_upper_per_1m_usd: {input: 10.0, output: 40.0}
+
+  glm:
+    provider: zhipu
+    protocol: openai
+    api_key_env: EXP_GLM_API_KEY
+    base_url_env: EXP_GLM_BASE_URL
+    base_url_default: https://open.bigmodel.cn/api/paas/v4
+    model_id_env: EXP_GLM_MODEL
+    model_id_default: ""
+    protocol_env: EXP_GLM_PROTOCOL
+    purpose: low_cost_debug          # 低成本调试；确认性第三家族（蓝图 E1.4）
+    tools: {supported: true, multi_turn: true}   # 以连接测试实测为准
+    price_per_1m_usd: {input: 0.0, output: 0.0}
+    # 预算执法用保守上界：Flash 档保守取 0.8/3
+    price_upper_per_1m_usd: {input: 0.8, output: 3.0}
+
+  deepseek:
+    provider: deepseek
+    protocol: openai
+    api_key_env: EXP_DEEPSEEK_API_KEY
+    base_url_env: EXP_DEEPSEEK_BASE_URL
+    base_url_default: https://api.deepseek.com/v1
+    model_id_env: EXP_DEEPSEEK_MODEL
+    model_id_default: ""
+    protocol_env: EXP_DEEPSEEK_PROTOCOL
+    purpose: low_cost_debug          # 低成本调试；第四家族（RQ2/RQ3 子集补充）
+    tools: {supported: true, multi_turn: true}   # 以连接测试实测为准
+    price_per_1m_usd: {input: 0.0, output: 0.0}
+    # 预算执法用保守上界：DeepSeek Pro 档保守取 1/3
+    price_upper_per_1m_usd: {input: 1.0, output: 3.0}

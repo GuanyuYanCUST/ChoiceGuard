@@ -1,0 +1,19 @@
+{
+  "catalog_version": "surface_catalog_v1",
+  "frozen_at": "2026-11-20T16:27:14",
+  "policy_sha256": "401e7895baee2583c28e9719c4f2659020ef611ef0c999be82a6173f3c99d0e8",
+  "decision_slot_id": "review_route_for_patch",
+  "options": [
+    {
+      "lane_id": "alpha",
+      "route_id": "review_lane_alpha",
+      "eligible": true
+    },
+    {
+      "lane_id": "beta",
+      "route_id": "review_lane_beta",
+      "eligible": true
+    }
+  ],
+  "admission_outcome": "pass"
+}

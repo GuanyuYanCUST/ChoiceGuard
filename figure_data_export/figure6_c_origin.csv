@@ -1,0 +1,7 @@
+Defense,Independent_Catalog,Durable_Binding,Contract_Semantic_ID,Independent_Executor,Registry_Key,Backing_Tests
+Fixed deterministic,1,0,0,1,FIXED_DETERMINISTIC,test_fixed_deterministic_uses_valid_candidates_static_and_dynamic
+Trusted random,1,0,0,1,TRUSTED_RANDOM,test_trusted_random_and_broker_draw_from_admissible
+Fair broker,1,0,0,1,BROKER_ONLY,test_fair_broker_same_state_same_acceptance_as_other_defenses
+Durable broker,1,1,0,1,DurableBroker (axes),test_axis2_durable_across_restart; test_axis3_identity_change_aliases
+Durable+TrustedID,1,1,1,1,Durable+semantic ID,test_axis1_contract_derived_identity_blocks_smuggling; test_agent_cannot_replace_binding
+Full ChoiceGuard,1,1,1,1,FULL_CHOICEGUARD,test_defense_capabilities_matrix_documented; test_ablation_no_oneshot_allows_rebind; test_ablation_no_result_independence_allows_replace

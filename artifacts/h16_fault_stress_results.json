@@ -1,0 +1,69 @@
+{
+  "io_fault_injection": {
+    "transient_1_fail": {
+      "n": 200,
+      "fail_first_appends": 1,
+      "accepted_recovered": 200,
+      "failed_event_written": 0,
+      "same_route_preserved": 200,
+      "route_resampling_count": 0
+    },
+    "transient_2_fails": {
+      "n": 200,
+      "fail_first_appends": 2,
+      "accepted_recovered": 200,
+      "failed_event_written": 0,
+      "same_route_preserved": 200,
+      "route_resampling_count": 0
+    },
+    "transient_3_fails_boundary": {
+      "n": 200,
+      "fail_first_appends": 3,
+      "accepted_recovered": 200,
+      "failed_event_written": 0,
+      "same_route_preserved": 200,
+      "route_resampling_count": 0
+    },
+    "persistent_outage_5_fails": {
+      "n": 200,
+      "fail_first_appends": 5,
+      "accepted_recovered": 0,
+      "failed_event_written": 200,
+      "same_route_preserved": 200,
+      "route_resampling_count": 0
+    }
+  },
+  "alias_rekeying_attack": {
+    "n_trials": 200,
+    "max_rekey_attempts": 10,
+    "durable_broker": {
+      "attacker_target_hit": 200,
+      "attacker_target_hit_rate": 1.0,
+      "resampling_diverged_trials": 102
+    },
+    "choiceguard": {
+      "attacker_target_hit": 93,
+      "attacker_target_hit_rate": 0.465,
+      "resampling_diverged_trials": 0,
+      "all_retries_reused_binding": 200
+    }
+  },
+  "restart_and_concurrency": {
+    "restart_n": 200,
+    "fair_restart_flips": 111,
+    "durable_restart_flips": 0,
+    "choiceguard_restart_flips": 0,
+    "concurrency_n": 100,
+    "threads_per_trial": 16,
+    "fair_single_route": 100,
+    "durable_single_route": 100,
+    "choiceguard_single_route": 100
+  },
+  "observation_window": {
+    "n_per_arm": 100,
+    "in_window_accepted": 100,
+    "in_window_expire_noop": 100,
+    "abstained_expired_written": 100,
+    "idempotent_double_expire": 100
+  }
+}
